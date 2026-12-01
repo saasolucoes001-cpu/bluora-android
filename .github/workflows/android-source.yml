@@ -1,10 +1,10 @@
 name: Android source checks
 on:
   pull_request:
-    paths: ['app/**', 'scripts/web-downloads.test.mjs', 'scripts/web-printing.test.mjs', 'gradle/**', '*.gradle', 'gradle.properties', 'gradlew*', '.github/workflows/android-source.yml']
+    paths: ['app/**', 'scripts/verify-release.py', 'scripts/test_verify_release.py', 'scripts/build-signed-linux.py', 'scripts/web-downloads.test.mjs', 'scripts/web-printing.test.mjs', 'gradle/**', '*.gradle', 'gradle.properties', 'gradlew*', '.github/workflows/android-source.yml']
   push:
     branches: [main]
-    paths: ['app/**', 'scripts/web-downloads.test.mjs', 'scripts/web-printing.test.mjs', 'gradle/**', '*.gradle', 'gradle.properties', 'gradlew*', '.github/workflows/android-source.yml']
+    paths: ['app/**', 'scripts/verify-release.py', 'scripts/test_verify_release.py', 'scripts/build-signed-linux.py', 'scripts/web-downloads.test.mjs', 'scripts/web-printing.test.mjs', 'gradle/**', '*.gradle', 'gradle.properties', 'gradlew*', '.github/workflows/android-source.yml']
 permissions:
   contents: read
 concurrency:
@@ -25,5 +25,13 @@ jobs:
         with:
           node-version: '22'
       - run: node --test scripts/web-downloads.test.mjs scripts/web-printing.test.mjs
+      - run: python3 -m unittest discover -s scripts -p test_verify_release.py
       - run: chmod +x gradlew
       - run: ./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug --no-daemon
+      - name: Release refuses missing production signing
+        run: |
+          if ./gradlew :app:assembleRelease --dry-run --no-daemon > signing-guard.log 2>&1; then
+            cat signing-guard.log
+            exit 1
+          fi
+          grep -F 'Assinatura de produção ausente.' signing-guard.log

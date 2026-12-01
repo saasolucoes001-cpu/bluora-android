@@ -54,3 +54,11 @@ dependencies {
     testImplementation 'junit:junit:4.13.2'
     testImplementation 'org.json:json:20250517'
 }
+
+// Debug builds remain available; production must never silently become unsigned.
+gradle.taskGraph.whenReady { graph ->
+    def releaseRequested = graph.allTasks.any { it.project == project && it.name.toLowerCase().contains('release') }
+    if (releaseRequested && !signingReady) {
+        throw new GradleException('Assinatura de produção ausente. Configure as quatro variáveis RBW_ANDROID_KEYSTORE/KEYSTORE_PASSWORD/KEY_ALIAS/KEY_PASSWORD; não use chave debug ou substituta.')
+    }
+}
