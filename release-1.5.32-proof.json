@@ -1,0 +1,39 @@
+{
+  "packageName": "br.com.rbwone.web",
+  "versionName": "1.5.32",
+  "versionCode": 26,
+  "certificateSha256": "650f032698a064407ddd1a58578a6b2b5422bd38c6729ae92ce5352a6e571f67",
+  "targetSdk": 35,
+  "permissions": [
+    "android.permission.ACCESS_COARSE_LOCATION",
+    "android.permission.ACCESS_FINE_LOCATION",
+    "android.permission.ACCESS_NETWORK_STATE",
+    "android.permission.CAMERA",
+    "android.permission.FOREGROUND_SERVICE",
+    "android.permission.INTERNET",
+    "android.permission.MODIFY_AUDIO_SETTINGS",
+    "android.permission.POST_NOTIFICATIONS",
+    "android.permission.RECEIVE_BOOT_COMPLETED",
+    "android.permission.RECORD_AUDIO",
+    "android.permission.REQUEST_INSTALL_PACKAGES",
+    "android.permission.USE_FULL_SCREEN_INTENT",
+    "android.permission.WAKE_LOCK",
+    "br.com.rbwone.web.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+    "com.google.android.c2dm.permission.RECEIVE"
+  ],
+  "signatureVerified": true,
+  "playProtectVerdict": "not_measured",
+  "sha256": "dd339c8a756bdeef219ce8989a5e725417df141b8323b8f99d376c7fda242c2c",
+  "passed": true,
+  "jvm": {
+    "tests": 100,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "lintErrors": 0,
+  "sizeBytes": 3985503,
+  "physicalDeviceTested": false,
+  "sourceBase": "91dda74a5fee2bdad181200fee7f47e8ec18d5c4",
+  "published": false
+}
