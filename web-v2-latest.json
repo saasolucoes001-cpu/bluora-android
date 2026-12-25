@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "packageName": "br.com.rbwone.web",
-  "versionCode": 26,
-  "versionName": "1.5.32",
-  "apkUrl": "https://saasolucoes001-cpu.github.io/bluora-android/bluora-android-1.5.32.apk",
-  "sha256": "dd339c8a756bdeef219ce8989a5e725417df141b8323b8f99d376c7fda242c2c",
-  "sizeBytes": 3985503,
+  "versionCode": 27,
+  "versionName": "1.5.33",
+  "apkUrl": "https://saasolucoes001-cpu.github.io/bluora-android/bluora-android-1.5.33.apk",
+  "sha256": "a5a2f49b1b8f845f486986bb601c33662a67ec72cc8017d769541354897b36a5",
+  "sizeBytes": 3985495,
   "minSdkVersion": 23,
-  "notice": "Bluora 1.5.32: alinhamento da versão pública, com a assinatura geração 3 preservada. Atualize sem desinstalar ou limpar os dados locais. A instalação depende da confirmação do Android.",
+  "notice": "Bluora 1.5.33. A localização no login depende da sua permissão. Atualize sem desinstalar ou limpar os dados locais. Confirme a instalação no Android.",
   "signingGeneration": 3,
   "signingCertificateSha256": "650f032698a064407ddd1a58578a6b2b5422bd38c6729ae92ce5352a6e571f67"
 }
